@@ -1,0 +1,967 @@
+/* ========================================
+   CSS RESET & BASE STYLES - PROFESSIONAL
+======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.7;
+    color: #2d1b0f;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #fdf6e3 0%, #f9e4b7 50%, #fffaf0 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Premium Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.2;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ========================================
+   PREMIUM SPIRITUAL COLOR SYSTEM
+======================================== */
+:root {
+    /* Core Spiritual Colors */
+    --saffron-primary: #FF8C00;
+    --saffron-light: #FFB366;
+    --saffron-glow: #FF9933;
+    --gold-primary: #D4AF37;
+    --gold-light: #FAD5A5;
+    --gold-glow: #FFD700;
+    
+    /* Neutrals */
+    --white-pure: #FFFFFF;
+    --cream: #FDFAF5;
+    --ivory: #FAF7F0;
+    --dark-charcoal: #1A0F07;
+    --dark-brown: #2C1810;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, rgba(255,140,0,0.95) 0%, rgba(255,215,0,0.9) 100%);
+    --gradient-gold: linear-gradient(135deg, #FFD700 0%, #D4AF37 50%, #FF8C00 100%);
+    --gradient-card: linear-gradient(145deg, #FFFFFF 0%, #F8F7F3 100%);
+    
+    /* Shadows & Effects */
+    --shadow-sm: 0 4px 15px rgba(255,140,0,0.15);
+    --shadow-md: 0 20px 40px rgba(255,140,0,0.2);
+    --shadow-lg: 0 30px 60px rgba(255,140,0,0.25);
+    --shadow-xl: 0 40px 80px rgba(255,140,0,0.3);
+    --glow-primary: 0 0 30px rgba(255,140,0,0.6);
+    --glow-gold: 0 0 25px rgba(212,175,55,0.7);
+}
+
+/* ========================================
+   NAVBAR - ELEGANT & STICKY
+======================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    z-index: 10000;
+    padding: 1.2rem 0;
+    box-shadow: var(--shadow-md);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar.scrolled {
+    padding: 0.8rem 0;
+    box-shadow: var(--shadow-xl);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo h2 {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.logo i {
+    font-size: 2rem;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 4px 8px rgba(212,175,55,0.4));
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.nav-link {
+    position: relative;
+    text-decoration: none;
+    color: var(--dark-brown);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 8px 0;
+    transition: all 0.3s ease;
+    letter-spacing: 0.3px;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-gold);
+    background-size: 200% 200%;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--saffron-primary);
+    text-shadow: 0 2px 4px rgba(255,140,0,0.3);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.lang-toggle {
+    background: var(--gradient-card);
+    border: 1px solid rgba(255,140,0,0.2);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.lang-toggle:hover {
+    box-shadow: var(--glow-primary);
+    transform: translateY(-1px);
+}
+
+.login-btn {
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* ========================================
+   BUTTON SYSTEM - GLOWING PREMIUM
+======================================== */
+.glow-btn {
+    position: relative;
+    background: var(--gradient-gold);
+    border: none;
+    padding: 14px 32px;
+    color: var(--dark-charcoal);
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.glow-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.6s;
+}
+
+.glow-btn:hover::before {
+    left: 100%;
+}
+
+.glow-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: var(--glow-gold), var(--shadow-xl);
+}
+
+.glow-btn:active {
+    transform: translateY(-1px) scale(1);
+}
+
+/* ========================================
+   SECTIONS & SPACING
+======================================== */
+.section {
+    padding: 120px 0;
+    position: relative;
+}
+
+.section-title {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    text-align: center;
+    margin-bottom: 4rem;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: var(--gradient-gold);
+    border-radius: 2px;
+}
+
+/* ========================================
+   HERO SECTION - BREATHTAKING
+======================================== */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(ellipse at center, rgba(255,140,0,0.08) 0%, transparent 70%);
+    padding-top: 100px;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.hero-text h1 {
+    font-size: clamp(3rem, 8vw, 5rem);
+    margin-bottom: 2rem;
+    line-height: 1.1;
+}
+
+.hero-text p {
+    font-size: 1.3rem;
+    color: var(--dark-brown);
+    margin-bottom: 3rem;
+    opacity: 0.9;
+    max-width: 500px;
+}
+
+.cta-btn {
+    padding: 18px 40px;
+    font-size: 1.1rem;
+}
+
+/* Hero Image Placeholder */
+.devotional-image {
+    height: 500px;
+    aspect-ratio: 1;
+    background: var(--gradient-card);
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid rgba(255,140,0,0.2);
+    box-shadow: var(--shadow-xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.devotional-image::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(transparent, rgba(255,140,0,0.1), transparent 30%);
+    animation: rotate 20s linear infinite;
+}
+
+.devotional-image i {
+    font-size: 4rem;
+    color: var(--saffron-primary);
+    margin-bottom: 1rem;
+    z-index: 2;
+    position: relative;
+}
+
+@keyframes rotate {
+    100% { transform: rotate(360deg); }
+}
+
+/* ========================================
+   PLACEHOLDER SYSTEM
+======================================== */
+.image-placeholder,
+.card-image-placeholder,
+.product-image-placeholder {
+    height: 250px;
+    background: var(--gradient-card);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px dashed rgba(255,140,0,0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.image-placeholder:hover,
+.card-image-placeholder:hover {
+    transform: scale(1.02);
+    box-shadow: var(--glow-primary);
+}
+
+.image-placeholder i,
+.card-image-placeholder i {
+    font-size: 3rem;
+    color: var(--saffron-primary);
+    margin-bottom: 1rem;
+}
+
+/* ========================================
+   CONTENT GRIDS
+======================================== */
+.content-grid,
+.contact-grid,
+.info-media-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .content-grid,
+    .contact-grid,
+    .info-media-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+/* ========================================
+   CARDS SYSTEM - ULTRA PREMIUM
+======================================== */
+.event-card,
+.product-card {
+    background: var(--gradient-card);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.event-card::before,
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-gold);
+}
+
+.event-card:hover,
+.product-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: var(--glow-gold), var(--shadow-xl);
+}
+
+.card-content h3,
+.product-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--dark-charcoal);
+}
+
+.video-placeholder,
+.video-placeholder-large {
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 1rem;
+}
+
+.video-placeholder:hover {
+    background: var(--saffron-primary);
+    transform: translateX(8px);
+}
+
+/* Events Grid */
+.events-grid,
+.store-grid,
+.bhakti-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+/* ========================================
+   RESPONSIVE GRIDS
+======================================== */
+@media (max-width: 1024px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3rem;
+    }
+    
+    .nav-menu {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .events-grid,
+    .store-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .section {
+        padding: 80px 0;
+    }
+    
+    .nav-menu {
+        display: none;
+    }
+}
+
+/* Hamburger Menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 4px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--dark-brown);
+    transition: 0.3s;
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+}
+
+/* ========================================
+   FORMS - ELEGANT
+======================================== */
+.contact-form {
+    background: var(--gradient-card);
+    padding: 2.5rem;
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(10px);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid rgba(255,140,0,0.2);
+    border-radius: 16px;
+    font-size: 1rem;
+    transition: 0.3s;
+    background: rgba(255,255,255,0.8);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--saffron-primary);
+    box-shadow: var(--glow-primary);
+}
+
+/* ========================================
+   SOCIAL ICONS
+======================================== */
+.social-links,
+.footer-social {
+    display: flex;
+    gap: 16px;
+    margin-top: 2rem;
+}
+
+.social-links a,
+.footer-social a {
+    width: 50px;
+    height: 50px;
+    background: var(--gradient-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark-charcoal);
+    font-size: 1.2rem;
+    transition: 0.3s;
+    box-shadow: var(--shadow-md);
+}
+
+.social-links a:hover,
+.footer-social a:hover {
+    transform: translateY(-4px) scale(1.1);
+    box-shadow: var(--glow-gold);
+}
+
+/* ========================================
+   FOOTER - SACRED
+======================================== */
+.footer {
+    background: linear-gradient(180deg, var(--dark-charcoal) 0%, #0f0804 100%);
+    color: var(--cream);
+    padding: 80px 0 40px;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 3rem;
+}
+
+.footer-section h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    background: var(--gradient-gold);
+    --webkit-background-clip: text;
+    --webkit-text-fill-color: transparent;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links a {
+    color: var(--cream);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--saffron-light);
+    padding-left: 8px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 2rem;
+    text-align: center;
+    color: rgba(255,255,255,0.7);
+}
+
+/* ========================================
+   ANIMATIONS & TRANSITIONS
+======================================== */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fade-in-up.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 { transition-delay: 0.2s; }
+.delay-2 { transition-delay: 0.4s; }
+.delay-3 { transition-delay: 0.6s; }
+
+.fade-in-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: all 0.8s ease;
+}
+
+.fade-in-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: all 0.8s ease;
+}
+
+.fade-in-left.animate,
+.fade-in-right.animate {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ========================================
+   MAIN CONTENT FLEX FIX (FOOTER ISSUE FIX)
+======================================== */
+.main-content {
+    flex: 1;
+}
+
+/* ========================================
+   SMALL UTILITIES
+======================================== */
+.hidden {
+    display: none;
+}
+
+/* Smooth spacing below navbar */
+.page-section {
+    margin-top: 100px;
+}
+
+.section {
+    padding: 120px 0;
+    position: relative;
+    scroll-margin-top: 100px;
+}
+
+/* ========================================
+   AUTH PAGE (LOGIN / SIGNUP)
+======================================== */
+
+/* Center login page properly */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Main container */
+.auth-container {
+    width: 100%;
+    max-width: 420px;
+    background: var(--gradient-card);
+    padding: 2.8rem 2.5rem;
+    border-radius: 24px;
+    box-shadow: var(--shadow-xl);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glow border effect */
+.auth-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    padding: 2px;
+    background: var(--gradient-gold);
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+/* Title */
+.auth-container h2 {
+    margin-bottom: 1.8rem;
+    font-size: 2rem;
+}
+
+/* Inputs */
+.auth-container input {
+    width: 100%;
+    margin-bottom: 1.2rem;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 2px solid rgba(255,140,0,0.2);
+    font-size: 0.95rem;
+    background: rgba(255,255,255,0.9);
+    transition: all 0.3s ease;
+}
+
+.auth-container input:focus {
+    outline: none;
+    border-color: var(--saffron-primary);
+    box-shadow: var(--glow-primary);
+}
+
+/* Google button */
+.google-btn {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.google-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Divider */
+.auth-container p {
+    margin: 10px 0;
+    color: #777;
+}
+
+/* Submit button spacing */
+.auth-container .glow-btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Toggle link */
+.toggle-link {
+    margin-top: 1.5rem;
+    cursor: pointer;
+    color: var(--saffron-primary);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.toggle-link:hover {
+    text-decoration: underline;
+    color: var(--gold-primary);
+}
+
+/* ========================================
+   AUTH PAGE (LOGIN / SIGNUP) - PREMIUM
+======================================== */
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.7;
+    color: #2d1b0f;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #fdf6e3 0%, #f9e4b7 50%, #fffaf0 100%);
+    min-height: 100vh;
+}
+
+/* Only apply flex layout to main pages */
+body:not(.auth-page) {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Center full page */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: radial-gradient(circle at center, rgba(255,140,0,0.08), transparent 70%);
+}
+
+/* Main container */
+.auth-container {
+    width: 100%;
+    max-width: 420px;
+    background: var(--gradient-card);
+    padding: 3rem 2.5rem;
+    border-radius: 28px;
+    box-shadow: var(--shadow-xl);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.8s ease;
+}
+
+/* Animated glow border */
+.auth-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    padding: 2px;
+    background: var(--gradient-gold);
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+/* Subtle background glow */
+.auth-container::after {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: radial-gradient(circle, rgba(255,215,0,0.08), transparent 70%);
+    animation: rotate 18s linear infinite;
+    z-index: 0;
+}
+
+/* Keep content above glow */
+.auth-container * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Title */
+.auth-container h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1.8rem;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Inputs */
+.auth-container input {
+    width: 100%;
+    margin-bottom: 1.2rem;
+    padding: 14px 18px;
+    border-radius: 16px;
+    border: 2px solid rgba(255,140,0,0.2);
+    font-size: 0.95rem;
+    background: rgba(255,255,255,0.95);
+    transition: all 0.3s ease;
+}
+
+.auth-container input:focus {
+    outline: none;
+    border-color: var(--saffron-primary);
+    box-shadow: var(--glow-primary);
+    transform: scale(1.02);
+}
+
+/* Google button */
+.google-btn {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 14px;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.google-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Divider */
+.auth-container p {
+    margin: 12px 0;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* Button */
+.auth-container .glow-btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Toggle link */
+.toggle-link {
+    margin-top: 1.5rem;
+    cursor: pointer;
+    color: var(--saffron-primary);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.toggle-link:hover {
+    color: var(--gold-primary);
+    text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
